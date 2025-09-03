@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Api</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .grid {
+            width: 400px;
+            height: 500px;
+            border: 1px solid;
+
+        }
+
+        .card {
+            width: 100%;
+            height: 100%;   
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-direction: column;
+            border: 1px solid;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .card img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin-bottom: 10px;
+        }
+        .btn{
+            width: 200px;
+            height: 50px;
+            background-color: white;
+            border: 1px solid red;
+        }
+    </style>
+
+</head>
+
+<body>
+    <div class="grid"></div>
+    <button class="btn">click me</button>
+
+
+    <script>
+        let grid = document.querySelector('.grid');
+        let btn = document.querySelector(".btn");
+
+        let users = [];
+        let currentIndex = 0;
+
+        async function fetchUsers(id) {
+            try {
+                let response = await fetch('https://dummyjson.com/users');
+                let data = await response.json();
+                console.log(data)
+                users = data.users; 
+                showUser(currentIndex);
+            }
+            catch (error) {
+                grid.innerHTML = `<p>Failed:${error.message}</p>`;
+            }
+        }
+         fetchUsers();
+        function showUser(i) {
+            if (i >= 0 && i < users.length) {
+                let user = users[i];
+                grid.innerHTML = `
+                <div class="card">
+                    <img src="${user.image}" alt="${user.firstName} ${user.lastName}" />
+                    <h3>${user.firstName} ${user.lastName}</h3>
+                    <h5>Email: ${user.email}</h5>
+                    <h5>Age: ${user.age}</h5>
+                    <h5>Gender: ${user.gender}</h5>
+                </div>`;
+            } 
+            else {
+                grid.innerHTML = `<p>No more users</p>`;
+            }
+        }
+
+        btn.addEventListener("click", () => {
+            currentIndex++;
+            showUser(currentIndex);
+        });
+
+       
+
+    </script>
+</body>
+
+</html>
